@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
+import 'auth_screen.dart';
 import 'map_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -43,9 +44,9 @@ class _SplashScreenState extends State<SplashScreen>
     _animationController.forward();
 
     // Navigate to map screen after 3 seconds
-    Timer(const Duration(seconds: 3), () {
+    Timer(const Duration(seconds: 4), () {
       Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (context) => const MapScreen()),
+        MaterialPageRoute(builder: (context) => MapScreen()),
       );
     });
   }
@@ -59,15 +60,16 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF005F02), // Vert foncé
+      backgroundColor: const Color(0xFFF7F6E5),
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFF005F02), // Vert foncé
-              Color(0xFF427A43), // Vert moyen
+              Color(0xFFF7F6E5),
+              Color(0xFF76D2DB),
+              Color(0xFF36064D),
             ],
           ),
         ),
@@ -96,10 +98,10 @@ class _SplashScreenState extends State<SplashScreen>
                             ),
                           ],
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.directions_bus,
                           size: 70,
-                          color: Color(0xFFC0B87A), // Beige doré
+                          color: Color(0xFF76D2DB),
                         ),
                       ),
                       const SizedBox(height: 40),
@@ -136,8 +138,23 @@ class _SplashScreenState extends State<SplashScreen>
                         width: 40,
                         height: 4,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFC0B87A), // Beige doré
+                          color: Color(0xFF76D2DB),
                           borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                      const SizedBox(height: 40),
+                      ElevatedButton.icon(
+                        onPressed: () {
+                          Navigator.of(context).pushReplacement(
+                            MaterialPageRoute(builder: (context) => const AuthScreen()),
+                          );
+                        },
+                        icon: Icon(Icons.drive_eta, color: Color(0xFF36064D)),
+                        label: Text('Mode Chauffeur', style: TextStyle(color: Color(0xFF36064D), fontWeight: FontWeight.bold)),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Color(0xFFDA4848),
+                          padding: EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
                         ),
                       ),
                     ],
